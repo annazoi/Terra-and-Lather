@@ -8,7 +8,7 @@ import { registerSchema } from '@/validators/auth.schema';
 export function RegisterForm() {
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
-	const [role, setRole] = useState<'CLIENT' | 'ADMIN'>('CLIENT');
+	const role = 'CLIENT';
 	const [errors, setErrors] = useState<Record<string, string>>({});
 
 	const { setAuth, loading, setLoading, error, setError } = useAuthStore();
@@ -95,19 +95,7 @@ export function RegisterForm() {
 					)}
 				</div>
 
-				<div className="space-y-2">
-					<label className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#86967E] block">
-						Account Type
-					</label>
-					<select
-						value={role}
-						onChange={(e) => setRole(e.target.value as any)}
-						className="w-full bg-[#1C1917] border-b border-[#363330] py-2.5 text-[#F9F8F6] font-sans focus:border-[#86967E] outline-none transition-colors appearance-none cursor-pointer"
-					>
-						<option value="CLIENT">Customer</option>
-						<option value="ADMIN">Administrator</option>
-					</select>
-				</div>
+
 
 				{error && (
 					<div className="p-4 bg-red-900/20 border border-red-900/50 rounded-md">
